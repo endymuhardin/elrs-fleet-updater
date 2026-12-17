@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import org.json.JSONObject
 

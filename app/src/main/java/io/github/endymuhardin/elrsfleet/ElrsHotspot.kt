@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import android.content.Context
 import android.net.ConnectivityManager

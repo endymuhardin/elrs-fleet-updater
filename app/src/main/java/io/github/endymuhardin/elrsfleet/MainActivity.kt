@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import android.app.Activity
 import android.content.Intent
@@ -358,7 +358,7 @@ class MainActivity : Activity(), Screen.Events {
     }
 
     private companion object {
-        const val TAG = "ElrsDeployer"
+        const val TAG = "ElrsFleet"
         const val REPORT_TAG = "ElrsReport"
         const val LOG_CHUNK = 3000
     }

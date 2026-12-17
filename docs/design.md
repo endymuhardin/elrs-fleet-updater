@@ -1,4 +1,4 @@
-# ELRS Deployer: design
+# Fleet Updater for ExpressLRS: design
 
 Android app that updates ExpressLRS radios, TX modules and receivers one at a time over their own Wi-Fi hotspot.
 

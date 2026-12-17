@@ -65,6 +65,18 @@
             android:paddingTop="10dp"
             android:paddingBottom="10dp">
 
+            <TextView
+                android:id="@+id/notice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.15"
+                android:paddingStart="20dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="20dp"
+                android:text="@string/notice"
+                android:textColor="@color/ink_muted"
+                android:textSize="14sp" />
+
             <LinearLayout
                 android:id="@+id/facts"
                 android:layout_width="match_parent"

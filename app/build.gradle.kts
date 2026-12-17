@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "io.github.elrsdeployer"
+    namespace = "io.github.endymuhardin.elrsfleet"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "io.github.elrsdeployer"
+        applicationId = "io.github.endymuhardin.elrsfleet"
         minSdk = 29
         targetSdk = 35
         versionCode = 1

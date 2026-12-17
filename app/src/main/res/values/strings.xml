@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ELRS Deployer</string>
+    <!-- Short, because home screens cut off "Fleet Updater for ExpressLRS". -->
+    <string name="app_name">ELRS Fleet</string>
+    <string name="notice">Fleet Updater for ExpressLRS is not an official ExpressLRS product. ExpressLRS is a trademark of ExpressLRS LLC.</string>
 
     <string name="phrase_label">Binding phrase</string>
     <string name="phrase_hint">Keep current</string>

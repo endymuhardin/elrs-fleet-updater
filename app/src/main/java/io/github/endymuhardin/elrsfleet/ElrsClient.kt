@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import android.net.Network
 import java.io.IOException
@@ -110,6 +110,6 @@ class ElrsClient(private val baseUrl: String, private val connect: (URL) -> URLC
         const val READ_TIMEOUT_MS = 10_000
         const val UPLOAD_TIMEOUT_MS = 60_000
         const val CHUNK = 4096
-        const val BOUNDARY = "elrs-deployer-7d1c0f5a93e24b68"
+        const val BOUNDARY = "elrs-fleet-7d1c0f5a93e24b68"
     }
 }

@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 sealed interface ScreenState {
     data object Ready : ScreenState

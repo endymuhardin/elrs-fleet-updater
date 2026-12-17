@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import android.app.Activity
 import android.os.Bundle
@@ -9,7 +9,7 @@ import java.io.File
 import kotlin.concurrent.thread
 
 /**
- * adb shell am start -n io.github.elrsdeployer/.PreviewActivity --es state review --ei pick 1
+ * adb shell am start -n io.github.endymuhardin.elrsfleet/.PreviewActivity --es state review --ei pick 1
  * State "compare" runs [ImageSummary] on files/compare instead.
  */
 class PreviewActivity : Activity(), Screen.Events {

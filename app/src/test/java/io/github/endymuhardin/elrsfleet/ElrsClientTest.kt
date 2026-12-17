@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import java.io.DataInputStream
 import java.net.ServerSocket

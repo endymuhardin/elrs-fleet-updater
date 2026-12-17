@@ -1,6 +1,8 @@
-# ELRS Deployer
+# Fleet Updater for ExpressLRS
 
 Android app to update ExpressLRS radios, TX modules and receivers one at a time over their own Wi-Fi hotspot.
+
+![First screen, update available, installing, completed](docs/screenshots.png)
 
 Choose an ELRS 4.x version, turn on one device, and the app identifies it, installs the version with the device's own binding and settings, and checks the result. It updates devices running ELRS 3.3.0 or later, and can move between 4.x versions. It cannot go back to 3.x. It can also set a binding phrase on each device. See [docs/design.md](docs/design.md).
 
@@ -18,7 +20,7 @@ Setting a binding phrase is tested on the RadioMaster Pocket only, including the
 
 Test the link, outputs and failsafe without propellers after every update.
 
-Not an official ExpressLRS product.
+Not an official ExpressLRS product. ExpressLRS is a trademark of ExpressLRS LLC.
 
 ## Build
 

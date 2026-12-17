@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

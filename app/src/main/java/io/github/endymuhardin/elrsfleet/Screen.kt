@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import android.app.Activity
 import android.view.LayoutInflater
@@ -31,6 +31,7 @@ class Screen(private val activity: Activity, private val events: Events) {
     private val versionsLine: TextView = root.findViewById(R.id.versions_line)
     private val message: TextView = root.findViewById(R.id.message)
     private val progress: ProgressBar = root.findViewById(R.id.progress)
+    private val notice: TextView = root.findViewById(R.id.notice)
     private val facts: LinearLayout = root.findViewById(R.id.facts)
     private val toggleOptions: Button = root.findViewById(R.id.toggle_options)
     private val options: LinearLayout = root.findViewById(R.id.options)
@@ -65,6 +66,7 @@ class Screen(private val activity: Activity, private val events: Events) {
         state = newState
         versionsLine.visibility = View.GONE
         progress.visibility = View.GONE
+        notice.visibility = visible(newState == ScreenState.Ready)
         facts.removeAllViews()
         options.removeAllViews()
         toggleOptions.visibility = View.GONE

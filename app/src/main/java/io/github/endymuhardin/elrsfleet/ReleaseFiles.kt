@@ -1,4 +1,4 @@
-package io.github.elrsdeployer
+package io.github.endymuhardin.elrsfleet
 
 import java.io.ByteArrayOutputStream
 import java.io.Closeable

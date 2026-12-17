@@ -13,4 +13,5 @@
     <color name="state_update">#FFC233</color>
     <color name="state_current">#11693B</color>
     <color name="state_problem">#A8201A</color>
+    <color name="launcher_background">#4361AA</color>
 </resources>

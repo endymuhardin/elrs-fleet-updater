@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "elrs-deployer"
+rootProject.name = "elrs-fleet-updater"
 include(":app")
