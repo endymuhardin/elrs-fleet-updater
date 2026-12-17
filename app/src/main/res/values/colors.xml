@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#14293D</color>
+    <color name="ink_muted">#4C6072</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="line">#D5DDE4</color>
+    <color name="button_disabled">#6B7B89</color>
+    <color name="on_dark">#FFFFFF</color>
+
+    <!-- Status panel. Each has at least 4.5:1 contrast with its text. -->
+    <color name="state_ready">#14293D</color>
+    <color name="state_working">#0B5CAD</color>
+    <color name="state_update">#FFC233</color>
+    <color name="state_current">#11693B</color>
+    <color name="state_problem">#A8201A</color>
+</resources>

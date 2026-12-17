@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ELRS Deployer</string>
+
+    <string name="install_label">Install</string>
+    <string name="choose_version">Choose a version</string>
+    <string name="version_item">ELRS %1$s</string>
+    <string name="loading_versions">Loading versions</string>
+    <string name="retry_versions">Try again</string>
+
+    <string name="downloading">Downloading ELRS %1$s: %2$d%%</string>
+
+    <string name="scan">Scan for device</string>
+    <string name="cancel">Cancel</string>
+    <string name="install_version">Install %1$s</string>
+    <string name="uploading_button">Installing</string>
+    <string name="check_update">Check update</string>
+    <string name="skip_check">Skip check</string>
+    <string name="next_device">Next device</string>
+    <string name="quit">Quit</string>
+    <string name="share_report">Share report</string>
+    <string name="show_options">Show all settings</string>
+    <string name="hide_options">Hide all settings</string>
+
+    <string name="ready_title">Turn on one device</string>
+    <string name="ready_message">Receiver: keep radios off and wait about 60 seconds.\n\nRadio or TX module: open the ExpressLRS script, then WiFi Connectivity, Enable WiFi.</string>
+    <string name="joining_title">Looking for a device</string>
+    <string name="joining_message">When Android shows an ExpressLRS network, select it.</string>
+    <string name="reading_title">Reading the device</string>
+    <string name="reading_message">Leave it on.</string>
+    <string name="uploading_message">Keep the device on and this app open.</string>
+    <string name="problem_title">Something went wrong</string>
+
+    <string name="version_change">%1$s → %2$s</string>
+    <string name="message_current">Already on this version. Turn it off.</string>
+    <string name="message_upgrade">Update available. Its binding and settings are kept.</string>
+    <string name="message_downgrade">This installs an older version. Its binding and settings are kept.</string>
+    <string name="message_not_supported">%1$s\n\nNothing was changed.</string>
+    <string name="message_not_stable">It runs %1$s, which is not a stable release. Update it manually.</string>
+    <string name="check_title">Sent. Now check it</string>
+    <string name="check_message_tx">Wait for the module to restart, then start its Wi-Fi again: ExpressLRS script, WiFi Connectivity, Enable WiFi.</string>
+    <string name="check_message_rx">Leave the receiver on and radios off. Its Wi-Fi starts again after about 60 seconds.</string>
+    <string name="check_problem">%1$s\n\n%2$s</string>
+    <string name="check_not_updated">The device that answered is %1$s on %2$s, without this update. Check that it is the same device.</string>
+    <string name="message_completed">Completed. Its binding and settings are unchanged. Turn it off.</string>
+    <string name="message_settings_differ">Updated, but these settings changed:\n%1$s</string>
+
+    <string name="wifi_off">Wi-Fi is off. Turn it on, then try again.</string>
+    <string name="join_unavailable">No ExpressLRS network was joined. Check that the device\'s Wi-Fi is on, then try again.</string>
+    <string name="connection_lost">The device disconnected. Check its power, then try again.</string>
+    <string name="upload_failed">%1$s\n\nThe device keeps its current version. Turn it off and on, then scan it again.</string>
+
+    <string name="fact_type">Type</string>
+    <string name="type_rx">Receiver</string>
+    <string name="type_tx">Transmitter</string>
+    <string name="fact_region">Region</string>
+    <string name="fact_binding">Binding</string>
+    <string name="fact_pwm">PWM outputs</string>
+    <string name="fact_layout">Pin layout</string>
+    <string name="layout_standard">Standard</string>
+    <string name="layout_custom">Custom, update manually</string>
+    <string name="fact_firmware_build">Firmware build</string>
+</resources>
