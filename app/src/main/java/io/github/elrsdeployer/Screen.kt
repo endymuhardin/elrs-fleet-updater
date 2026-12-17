@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.Spinner
@@ -33,6 +34,7 @@ class Screen(private val activity: Activity, private val events: Events) {
     private val facts: LinearLayout = root.findViewById(R.id.facts)
     private val toggleOptions: Button = root.findViewById(R.id.toggle_options)
     private val options: LinearLayout = root.findViewById(R.id.options)
+    private val phrase: EditText = root.findViewById(R.id.phrase)
     private val versions: Spinner = root.findViewById(R.id.versions)
     private val versionsMessage: TextView = root.findViewById(R.id.versions_message)
     private val retry: Button = root.findViewById(R.id.retry_versions)
@@ -96,7 +98,7 @@ class Screen(private val activity: Activity, private val events: Events) {
             }
             is ScreenState.WaitingForCheck -> showWaiting(newState)
             is ScreenState.Completed -> {
-                panel(R.color.state_current, newState.report.productName, text(R.string.message_completed))
+                panel(R.color.state_current, newState.report.productName, text(if (newState.newBinding) R.string.message_completed_phrase else R.string.message_completed))
                 showVersionsLine(change(newState.previousVersion, newState.report.version))
                 showReport(newState.report)
             }
@@ -110,6 +112,9 @@ class Screen(private val activity: Activity, private val events: Events) {
         }
         updateControls()
     }
+
+    /** Empty to keep each device's own binding. */
+    fun bindingPhrase(): String = phrase.text.toString()
 
     fun showUploadProgress(percent: Int) {
         progress.progress = percent
@@ -156,11 +161,17 @@ class Screen(private val activity: Activity, private val events: Events) {
             is ScreenState.WaitingForCheck -> false
         }
         versions.isEnabled = idle
+        phrase.isEnabled = idle
         primary.isEnabled = if (idle) filesReady else current !is ScreenState.Uploading
         primary.text = when (current) {
             ScreenState.Ready, is ScreenState.Problem -> text(R.string.scan)
             ScreenState.Joining, ScreenState.Reading -> text(R.string.cancel)
-            is ScreenState.Review -> activity.getString(R.string.install_version, current.version)
+            is ScreenState.Review ->
+                if (current.report.version == current.version.toString()) {
+                    text(R.string.set_phrase)
+                } else {
+                    activity.getString(R.string.install_version, current.version)
+                }
             is ScreenState.Uploading -> text(R.string.uploading_button)
             is ScreenState.WaitingForCheck -> text(R.string.check_update)
             else -> text(R.string.next_device)
@@ -178,8 +189,10 @@ class Screen(private val activity: Activity, private val events: Events) {
         val current = checkNotNull(ElrsVersion.parseStable(review.report.version)) { "Not a stable release" }
         val body = text(
             when {
+                current.major < review.version.major ->
+                    if (review.newBinding) R.string.message_major_upgrade_phrase else R.string.message_major_upgrade
+                review.newBinding -> R.string.message_new_phrase
                 current > review.version -> R.string.message_downgrade
-                current.major < review.version.major -> R.string.message_major_upgrade
                 else -> R.string.message_upgrade
             },
         )
@@ -225,7 +238,8 @@ class Screen(private val activity: Activity, private val events: Events) {
         versionsLine.visibility = View.VISIBLE
     }
 
-    private fun change(from: String, to: String): String = activity.getString(R.string.version_change, from, to)
+    private fun change(from: String, to: String): String =
+        if (from == to) to else activity.getString(R.string.version_change, from, to)
 
     private fun panel(background: Int, title: String, body: String) {
         val lightPanel = background == R.color.state_update

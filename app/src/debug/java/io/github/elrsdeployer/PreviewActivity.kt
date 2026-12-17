@@ -3,6 +3,7 @@ package io.github.elrsdeployer
 import android.app.Activity
 import android.os.Bundle
 import android.util.Log
+import android.widget.EditText
 import android.widget.Spinner
 import java.io.File
 import kotlin.concurrent.thread
@@ -20,6 +21,7 @@ class PreviewActivity : Activity(), Screen.Events {
         screen.root.keepScreenOn = true
         screen.showReleases(listOf(ElrsVersion(4, 1, 0), ElrsVersion(4, 0, 1), ElrsVersion(4, 0, 0)).map { ElrsRelease(it, "") })
         screen.root.findViewById<Spinner>(R.id.versions).setSelection(intent.getIntExtra("pick", 0))
+        intent.getStringExtra("phrase")?.let { screen.root.findViewById<EditText>(R.id.phrase).setText(it) }
         when (intent.getStringExtra("files")) {
             "downloading" -> screen.showDownloading(NEW, 45)
             "error" -> screen.showDownloadError("Download failed: no internet connection")
@@ -31,15 +33,17 @@ class PreviewActivity : Activity(), Screen.Events {
             when (val name = intent.getStringExtra("state")) {
                 "ready" -> ScreenState.Ready
                 "joining" -> ScreenState.Joining
-                "review" -> ScreenState.Review(old, NEW)
+                "review" -> ScreenState.Review(old, NEW, false)
+                "phrase" -> ScreenState.Review(updated, NEW, true)
+                "phrasedone" -> ScreenState.Completed(updated, "4.1.0", true)
                 "current" -> ScreenState.UpToDate(updated)
                 "unsupported" -> ScreenState.NotSupported(old, "This device has a custom pin layout. Update it manually.")
                 "old" -> ScreenState.OldFirmware("Generic ESP8285 5xPWM 2.4GHz RX", "3.2.1", "Versions before 3.3.0 do not report the active binding, so it could be lost.")
-                "review3" -> ScreenState.Review(DeviceReportParser.parse(RawResponses(SAMPLE.replace("4.0.1", "3.3.0"), "{}")), NEW)
+                "review3" -> ScreenState.Review(DeviceReportParser.parse(RawResponses(SAMPLE.replace("4.0.1", "3.3.0"), "{}")), NEW, false)
                 "uploading" -> ScreenState.Uploading(old, NEW)
                 "waiting" -> ScreenState.WaitingForCheck(old, NEW, null)
                 "checkfailed" -> ScreenState.WaitingForCheck(old, NEW, getString(R.string.join_unavailable))
-                "completed" -> ScreenState.Completed(updated, "4.0.1")
+                "completed" -> ScreenState.Completed(updated, "4.0.1", false)
                 "differ" -> ScreenState.SettingsDiffer(updated, "4.0.1", listOf("rcvr-uart-baud: 115200, now 420000"))
                 "compare" -> {
                     compare()

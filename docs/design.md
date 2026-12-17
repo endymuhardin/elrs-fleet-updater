@@ -88,6 +88,17 @@ Same layout as the Web Flasher's `configure.js`: firmware, product name (128 byt
 
 `WebFlasherComparisonTest` summarises the image of each case in `ELRS_COMPARE_DIR/cases.json` for comparison with `configure.js`.
 
+## Binding phrase
+
+Optional, on the first screen. Empty keeps each device's own binding.
+
+- UID: first 6 bytes of the MD5 of `-DMY_BINDING_PHRASE="<phrase>"`, UTF-8.
+- The UID goes into the image, so setting a phrase is an install, also when the device already runs the chosen version. There is no separate settings request.
+- The check afterwards expects the new UID and every other setting unchanged.
+- A device that already has the UID is treated as if no phrase was given.
+- The phrase applies to every device scanned until it is cleared. It is not stored or logged.
+- A phrase that starts or ends with a space is refused, because phone keyboards add them.
+
 ## Build order
 
 1. Read only: join, show product, version and settings. Run on every device.

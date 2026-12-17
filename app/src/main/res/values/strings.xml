@@ -2,6 +2,10 @@
 <resources>
     <string name="app_name">ELRS Deployer</string>
 
+    <string name="phrase_label">Binding phrase</string>
+    <string name="phrase_hint">Keep current</string>
+    <string name="phrase_space">The binding phrase starts or ends with a space. Remove it, then scan again.</string>
+    <string name="set_phrase">Set binding phrase</string>
     <string name="install_label">Install</string>
     <string name="choose_version">Choose a version</string>
     <string name="version_item">ELRS %1$s</string>
@@ -34,6 +38,9 @@
     <string name="version_change">%1$s → %2$s</string>
     <string name="message_current">Already on this version. Turn it off.</string>
     <string name="message_upgrade">Update available. Its binding and settings are kept.</string>
+    <string name="message_new_phrase">Its binding changes to your phrase. It will only connect to devices with the same phrase. Other settings are kept.</string>
+    <string name="message_major_upgrade_phrase">Its binding changes to your phrase, other settings are kept. ELRS 4.x only connects to 4.x, so update the other end too. This app cannot go back to 3.x.</string>
+    <string name="message_completed_phrase">Completed. It now uses your binding phrase. Other settings are unchanged. Turn it off.</string>
     <string name="message_downgrade">This installs an older version. Its binding and settings are kept.</string>
     <string name="message_not_supported">%1$s\n\nNothing was changed.</string>
     <string name="message_old_firmware">%1$s\n\nNothing was changed. Update it once with the ExpressLRS Web Flasher.</string>

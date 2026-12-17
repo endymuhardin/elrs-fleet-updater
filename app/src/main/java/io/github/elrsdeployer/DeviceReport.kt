@@ -12,7 +12,7 @@ class OldFirmwareException(val productName: String, val version: String, val tar
 enum class ModuleType { RX, TX }
 
 /** What one ELRS device reports about itself. [options] and [config] are kept exactly as received. */
-class DeviceReport(
+data class DeviceReport(
     val productName: String,
     val luaName: String,
     val version: String,

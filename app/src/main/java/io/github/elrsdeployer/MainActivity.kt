@@ -19,14 +19,20 @@ class MainActivity : Activity(), Screen.Events {
     /** IDLE: no device in progress. REVIEW: joined, waiting for the user. WAITING: sent, not checked yet. */
     private enum class Phase { IDLE, SCANNING, REVIEW, UPLOADING, WAITING, CHECKING }
 
-    /** One device being updated. [discriminator] is unique to the image built for it. */
+    /**
+     * One device being updated. [before] is what it reported, [expected] adds the new binding if there is one.
+     * [discriminator] is unique to the image built for it.
+     */
     private class Job(
         val before: DeviceReport,
+        val expected: DeviceReport,
         val version: ElrsVersion,
         val discriminator: Int,
         val file: UploadFile,
         val network: Network,
-    )
+    ) {
+        val newBinding = expected !== before
+    }
 
     private class ReadResult(val report: DeviceReport, val shareable: String, val job: Job?, val refusal: String?)
 
@@ -77,7 +83,7 @@ class MainActivity : Activity(), Screen.Events {
 
     override fun onPrimary() {
         when (phase) {
-            Phase.IDLE -> join(Phase.SCANNING)
+            Phase.IDLE -> startScan()
             Phase.SCANNING -> finish(ScreenState.Ready)
             Phase.REVIEW -> upload()
             Phase.UPLOADING -> Unit
@@ -159,6 +165,14 @@ class MainActivity : Activity(), Screen.Events {
 
     // One device
 
+    private fun startScan() {
+        if (BindingPhrase.hasOuterSpace(screen.bindingPhrase())) {
+            finish(ScreenState.Problem(getString(R.string.phrase_space)))
+        } else {
+            join(Phase.SCANNING)
+        }
+    }
+
     private fun join(newPhase: Phase) {
         if (!getSystemService(WifiManager::class.java).isWifiEnabled) {
             fail(newPhase, getString(R.string.wifi_off))
@@ -194,7 +208,9 @@ class MainActivity : Activity(), Screen.Events {
         val release = checkNotNull(chosen) { "No version chosen" }
         val source = checkNotNull(files) { "No release files" }
         val discriminator = random.nextInt(Int.MAX_VALUE - 1) + 1
-        step(id, { readAndBuild(network, source, release.version, discriminator) }) { result ->
+        val phrase = screen.bindingPhrase()
+        val newUid = if (phrase.isEmpty()) null else BindingPhrase.uid(phrase)
+        step(id, { readAndBuild(network, source, release.version, newUid, discriminator) }) { result ->
             result.onSuccess { showRead(it, release.version) }.onFailure { error ->
                 if (error is OldFirmwareException) {
                     finish(ScreenState.OldFirmware(error.productName, error.version, error.reason))
@@ -205,7 +221,14 @@ class MainActivity : Activity(), Screen.Events {
         }
     }
 
-    private fun readAndBuild(network: Network, source: ReleaseFiles, version: ElrsVersion, discriminator: Int): ReadResult {
+    /** [newUid] is null to keep the device's own binding. */
+    private fun readAndBuild(
+        network: Network,
+        source: ReleaseFiles,
+        version: ElrsVersion,
+        newUid: List<Int>?,
+        discriminator: Int,
+    ): ReadResult {
         val raw = ElrsClient(network).read()
         val report = DeviceReportParser.parse(raw)
         val shareable = ReportText.shareable(report, raw)
@@ -215,8 +238,10 @@ class MainActivity : Activity(), Screen.Events {
                 throw NotSupportedException(getString(R.string.message_not_stable, report.version))
             }
             if (change == VersionChange.DOWNGRADE) checkDowngrade(report.version)
-            val file = if (change == VersionChange.SAME) null else source.buildUpload(report, version, discriminator)
-            ReadResult(report, shareable, file?.let { Job(report, version, discriminator, it, network) }, null)
+            val expected = if (newUid == null || report.isBoundTo(newUid)) report else report.withBinding(newUid)
+            if (change == VersionChange.SAME && expected === report) return ReadResult(report, shareable, null, null)
+            val file = source.buildUpload(expected, version, discriminator)
+            ReadResult(report, shareable, Job(report, expected, version, discriminator, file, network), null)
         } catch (e: NotSupportedException) {
             ReadResult(report, shareable, null, e.message)
         }
@@ -232,7 +257,7 @@ class MainActivity : Activity(), Screen.Events {
                 job = read.job
                 phase = Phase.REVIEW
                 Log.i(TAG, "Ready to install $version, ${read.job.file.name}, ${read.job.file.bytes.size} bytes")
-                screen.show(ScreenState.Review(read.report, version))
+                screen.show(ScreenState.Review(read.report, version, read.job.newBinding))
             }
         }
     }
@@ -277,10 +302,10 @@ class MainActivity : Activity(), Screen.Events {
         shareText = shareable
         logReport(shareable)
         val previous = current.before.version
-        val result = UpdateCheck.compare(current.before, report, current.version, current.discriminator)
+        val result = UpdateCheck.compare(current.expected, report, current.version, current.discriminator)
         Log.i(TAG, "Check: ${result.javaClass.simpleName}, $previous to ${report.version}")
         when (result) {
-            CheckResult.Completed -> finish(ScreenState.Completed(report, previous))
+            CheckResult.Completed -> finish(ScreenState.Completed(report, previous, current.newBinding))
             is CheckResult.SettingsDiffer -> {
                 Log.w(TAG, "Settings differ: ${result.differences}")
                 finish(ScreenState.SettingsDiffer(report, previous, result.differences))
