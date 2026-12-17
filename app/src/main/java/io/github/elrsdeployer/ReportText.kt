@@ -16,6 +16,11 @@ object ReportText {
         appendLine(report.productName)
         appendLine("${report.version}, ${report.target}, ${report.regulatoryDomain}, ${report.uidType}")
         appendLine()
+        if (raw.target != null) {
+            appendLine("/target")
+            appendLine(raw.target)
+            appendLine()
+        }
         appendLine("/config")
         appendLine(redact(raw.config))
         appendLine()

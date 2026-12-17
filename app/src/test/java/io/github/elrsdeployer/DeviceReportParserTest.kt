@@ -45,12 +45,45 @@ class DeviceReportParserTest {
         assertTrue(report.customHardware)
     }
 
+    private fun version3(
+        version: String = "3.3.0",
+        uidType: String = "Traditional",
+        target: String = "UNIFIED_ESP8285_2400_RX",
+        hardware: String = "{}",
+    ): DeviceReport {
+        val config = """{"options":{"rcvr-uart-baud":420000,"domain":0},"config":{"uid":[9,8,7,6,5,4],"uidtype":"$uidType",
+            "pwm":[{"config":512,"pin":0}],"product_name":"Generic PWM"}}"""
+        assertTrue(DeviceReportParser.needsTarget(config))
+        val body = """{"target":"$target","version":"$version","product_name":"Generic PWM","lua_name":"PWM","reg_domain":"CE_LBT"}"""
+        return DeviceReportParser.parse(RawResponses(config, hardware, body))
+    }
+
     @Test
-    fun `sends a 3_x device to the manual process`() {
-        val error = assertThrows(DeviceReadException::class.java) {
-            parse("""{"options":{},"config":{"product_name":"RadioMaster RP1","uid":[1,2,3,4,5,6]}}""")
-        }
-        assertTrue(error.message!!.contains("3.x"))
+    fun `reads a 3_x receiver like a 4_x one`() {
+        assertFalse(DeviceReportParser.needsTarget(receiver))
+        val report = version3()
+        assertEquals("Generic PWM", report.productName)
+        assertEquals(ModuleType.RX, report.moduleType)
+        assertEquals("CE_LBT", report.highBandDomain)
+        assertEquals(null, report.lowBandDomain)
+        assertEquals(listOf(9, 8, 7, 6, 5, 4), report.uid)
+        assertEquals("Bound", report.uidType)
+        assertEquals(1, report.pwmOutputs)
+        assertFalse(report.customHardware)
+        assertEquals("3.5.3", version3(version = "3.5.3 (40555e)").version)
+        assertEquals("Not Bound", version3(uidType = "Not set").uidType)
+        assertEquals("On loan", version3(uidType = "On loan").uidType)
+        assertTrue(version3(hardware = """{"customised":true}""").customHardware)
+    }
+
+    @Test
+    fun `refuses 3_x devices that do not report enough`() {
+        val old = assertThrows(OldFirmwareException::class.java) { version3(version = "3.2.1") }
+        assertEquals("Generic PWM", old.productName)
+        assertEquals("3.2.1", old.version)
+        assertThrows(OldFirmwareException::class.java) { version3(version = "3.6.0-RC1 (40555e)") }
+        assertThrows(OldFirmwareException::class.java) { version3(version = "master (40555e)") }
+        assertThrows(OldFirmwareException::class.java) { version3(target = "UNIFIED_ESP32_LR1121_RX") }
     }
 
     @Test

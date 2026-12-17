@@ -84,6 +84,10 @@ class Screen(private val activity: Activity, private val events: Events) {
                 showVersionsLine(newState.report.version)
                 showReport(newState.report)
             }
+            is ScreenState.OldFirmware -> {
+                panel(R.color.state_update, newState.productName, activity.getString(R.string.message_old_firmware, newState.reason))
+                showVersionsLine(newState.version)
+            }
             is ScreenState.Uploading -> {
                 working(newState.report.productName, text(R.string.uploading_message))
                 showVersionsLine(change(newState.report.version, newState.version.toString()))
@@ -147,7 +151,7 @@ class Screen(private val activity: Activity, private val events: Events) {
         // States with no device in progress: the version can change, and the main button starts a scan.
         val idle = when (current) {
             ScreenState.Ready, is ScreenState.UpToDate, is ScreenState.NotSupported, is ScreenState.Completed,
-            is ScreenState.SettingsDiffer, is ScreenState.Problem -> true
+            is ScreenState.SettingsDiffer, is ScreenState.OldFirmware, is ScreenState.Problem -> true
             ScreenState.Joining, ScreenState.Reading, is ScreenState.Review, is ScreenState.Uploading,
             is ScreenState.WaitingForCheck -> false
         }
@@ -171,8 +175,14 @@ class Screen(private val activity: Activity, private val events: Events) {
     }
 
     private fun showReview(review: ScreenState.Review) {
-        val upgrade = versionChange(review.report.version, review.version) == VersionChange.UPGRADE
-        val body = text(if (upgrade) R.string.message_upgrade else R.string.message_downgrade)
+        val current = checkNotNull(ElrsVersion.parseStable(review.report.version)) { "Not a stable release" }
+        val body = text(
+            when {
+                current > review.version -> R.string.message_downgrade
+                current.major < review.version.major -> R.string.message_major_upgrade
+                else -> R.string.message_upgrade
+            },
+        )
         panel(R.color.state_update, review.report.productName, body)
         showVersionsLine(change(review.report.version, review.version.toString()))
         showReport(review.report)

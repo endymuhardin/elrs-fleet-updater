@@ -195,7 +195,13 @@ class MainActivity : Activity(), Screen.Events {
         val source = checkNotNull(files) { "No release files" }
         val discriminator = random.nextInt(Int.MAX_VALUE - 1) + 1
         step(id, { readAndBuild(network, source, release.version, discriminator) }) { result ->
-            result.onSuccess { showRead(it, release.version) }.onFailure { fail(Phase.SCANNING, describe(it)) }
+            result.onSuccess { showRead(it, release.version) }.onFailure { error ->
+                if (error is OldFirmwareException) {
+                    finish(ScreenState.OldFirmware(error.productName, error.version, error.reason))
+                } else {
+                    fail(Phase.SCANNING, describe(error))
+                }
+            }
         }
     }
 

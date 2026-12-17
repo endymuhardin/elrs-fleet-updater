@@ -36,6 +36,8 @@
     <string name="message_upgrade">Update available. Its binding and settings are kept.</string>
     <string name="message_downgrade">This installs an older version. Its binding and settings are kept.</string>
     <string name="message_not_supported">%1$s\n\nNothing was changed.</string>
+    <string name="message_old_firmware">%1$s\n\nNothing was changed. Update it once with the ExpressLRS Web Flasher.</string>
+    <string name="message_major_upgrade">Its binding and settings are kept. ELRS 4.x only connects to 4.x, so update the other end too. This app cannot go back to 3.x.</string>
     <string name="message_not_stable">It runs %1$s, which is not a stable release. Update it manually.</string>
     <string name="check_title">Sent. Now check it</string>
     <string name="check_message_tx">Wait for the module to restart, then start its Wi-Fi again: ExpressLRS script, WiFi Connectivity, Enable WiFi.</string>

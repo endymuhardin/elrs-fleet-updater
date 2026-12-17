@@ -8,9 +8,9 @@ Release 1:
 
 - Android 10 or later. Reference phone: Redmi Note 9 Pro, Android 12.
 - Devices reached through their default access point only (`ExpressLRS RX` / `ExpressLRS TX`, `10.0.0.1`).
-- ESP-based unified targets already running ELRS 4.x.
+- ESP-based unified targets running ELRS 3.3.0 or later. Only 4.x is installed.
 
-Later, on request: updating 3.x devices; devices joined to a home Wi-Fi network; USB cable updates.
+Later, on request: devices joined to a home Wi-Fi network; USB cable updates.
 
 Not included: Lua scripts, Backpacks, STM32, forced flashing, profiles, settings editing, device inventory.
 
@@ -49,7 +49,7 @@ Starting Wi-Fi:
 1. Keep the active binding, regulatory domain, baud rate, saved Wi-Fi and every other option the device reports.
 2. Compare those options after the update, plus PWM settings on receivers.
 3. No default values. If a required value is missing, stop before uploading and show the error.
-4. Not supported: unknown product name, custom hardware layout, STM32, firmware older than 4.0, no matching firmware, a version outside the product's `min_version`/`max_version`, a receiver with a temporary binding (Loaned or Volatile).
+4. Not supported: unknown product name, custom hardware layout, STM32, firmware older than 3.3.0, no matching firmware, a version outside the product's `min_version`/`max_version`, a receiver with a temporary binding (Loaned or Volatile).
 5. Check the target in the app. ELRS skips its own target check for gzip uploads.
 6. Persist only the downloaded firmware.
 
@@ -58,12 +58,16 @@ Starting Wi-Fi:
 | Request | Use |
 |---|---|
 | `GET /config` | Options, UID, PWM, and product, target and version under `settings` (4.x only) |
+| `GET /target` | Product, version, target and region of a 3.x device |
 | `GET /hardware.json` | Active hardware layout |
 | `POST /update` | Multipart upload with `X-FileSize` header |
 
 ## Versions
 
-- Both the installed and the new version must be 4.x. A 3.x device is reported and left unchanged.
+- The new version must be 4.x. The installed version can be 3.3.0 or later.
+- 3.x to 4.x: ELRS converts stored receiver settings (format 7 and 9 to 11) and transmitter settings (7 to 8). It erases the file system, which holds the options edited on the device, so they must be in the image. The check afterwards converts the old PWM values before comparing them.
+- 3.x devices left unchanged: before 3.3.0 (the active receiver binding is not reported), LR1121 (only one of two regions is reported), and edited pin layouts (`customised` in `/hardware.json`).
+- 4.x does not connect to 3.x, so both ends must be updated.
 - Going from 4.x back to 3.x is not supported: ELRS resets stored settings (transmitter model settings, receiver settings including PWM) when their format is newer than the firmware.
 - Moving between 4.0.0, 4.0.1 and 4.1.0 in either direction keeps the format (TX 8, RX 11). Check the format version for each new release, then raise `NEWEST_WITH_KNOWN_FORMAT`. Going back from a newer release than that is refused.
 

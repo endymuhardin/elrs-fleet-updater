@@ -61,4 +61,19 @@ class UpdateCheckTest {
         checkDowngrade("4.1.0")
         assertThrows(NotSupportedException::class.java) { checkDowngrade("4.2.0") }
     }
+
+    /** Expected values come from a C program with the bit fields of config.h in 3.3.0, 3.6.4 and 4.1.0. */
+    @Test
+    fun `converts PWM settings stored by 3_x`() {
+        listOf(
+            Triple("3.3.0", 512L, 1024L),
+            Triple("3.3.0", 248832L, 498176L),
+            Triple("3.3.0", 819199L, 2817535L),
+            Triple("3.6.4", 166400L, 332800L),
+            Triple("3.6.4", 1855588L, 6857316L),
+            Triple("3.6.4", 2398720L, 9057280L),
+            Triple("3.6.4", 467968L, 1001984L),
+        ).forEach { (version, old, new) -> assertEquals(new, UpdateCheck.currentPwm(version, old)) }
+        assertEquals(1234L, UpdateCheck.currentPwm("4.0.0", 1234L))
+    }
 }

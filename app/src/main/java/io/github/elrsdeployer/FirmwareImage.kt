@@ -22,6 +22,8 @@ object ImageOptions {
             throw ImageException("The new flash discriminator equals the current one")
         }
         options.remove("customised")
+        // Reported by older 3.x transmitters, not used by 4.x.
+        options.remove("uart-inverted")
         if (report.moduleType == ModuleType.RX) {
             options.remove(UID)
             receiverUid(report)?.let { options.put(UID, JSONArray(it)) }

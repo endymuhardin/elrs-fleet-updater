@@ -34,6 +34,8 @@ class PreviewActivity : Activity(), Screen.Events {
                 "review" -> ScreenState.Review(old, NEW)
                 "current" -> ScreenState.UpToDate(updated)
                 "unsupported" -> ScreenState.NotSupported(old, "This device has a custom pin layout. Update it manually.")
+                "old" -> ScreenState.OldFirmware("Generic ESP8285 5xPWM 2.4GHz RX", "3.2.1", "Versions before 3.3.0 do not report the active binding, so it could be lost.")
+                "review3" -> ScreenState.Review(DeviceReportParser.parse(RawResponses(SAMPLE.replace("4.0.1", "3.3.0"), "{}")), NEW)
                 "uploading" -> ScreenState.Uploading(old, NEW)
                 "waiting" -> ScreenState.WaitingForCheck(old, NEW, null)
                 "checkfailed" -> ScreenState.WaitingForCheck(old, NEW, getString(R.string.join_unavailable))

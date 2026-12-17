@@ -2,9 +2,19 @@
 
 Android app to update ExpressLRS radios, TX modules and receivers one at a time over their own Wi-Fi hotspot.
 
-Choose an ELRS 4.x version, turn on one device, and the app identifies it, installs the version with the device's own binding and settings, and checks the result. See [docs/design.md](docs/design.md).
+Choose an ELRS 4.x version, turn on one device, and the app identifies it, installs the version with the device's own binding and settings, and checks the result. It updates devices running ELRS 3.3.0 or later, and can move between 4.x versions. It cannot go back to 3.x. See [docs/design.md](docs/design.md).
 
-Status: experimental. Tested on one device, a RadioMaster Pocket internal module (4.0.0 to 4.1.0). Receivers and ESP8285 devices have not been flashed yet.
+Status: experimental. Devices updated so far:
+
+| Device | Chip | Versions |
+|---|---|---|
+| RadioMaster Pocket internal | ESP32 | 4.0.0 and 4.1.0, both directions |
+| HappyModel ES24 Slim Pro | ESP32 | 4.0.0 and 4.1.0, both directions |
+| RadioMaster Nomad | ESP32, LR1121 | 4.0.0 and 4.1.0, both directions |
+| MATEK R24-D | ESP8285 | 4.0.0 to 4.1.0 |
+| BETAFPV PWM | ESP8285 | 3.5.3 to 4.0.0 to 4.1.0 |
+
+Test the link, outputs and failsafe without propellers after every update.
 
 Not an official ExpressLRS product.
 

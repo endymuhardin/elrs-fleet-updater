@@ -17,7 +17,11 @@ class ElrsClient(private val baseUrl: String, private val connect: (URL) -> URLC
     /** A device on its own access point. */
     constructor(network: Network) : this("http://10.0.0.1", network::openConnection)
 
-    fun read(): RawResponses = RawResponses(config = get("/config"), hardware = get("/hardware.json"))
+    fun read(): RawResponses {
+        val config = get("/config")
+        val target = if (DeviceReportParser.needsTarget(config)) get("/target") else null
+        return RawResponses(config = config, hardware = get("/hardware.json"), target = target)
+    }
 
     private fun get(path: String): String {
         val connection = open(path)
