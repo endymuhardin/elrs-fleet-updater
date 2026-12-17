@@ -10,13 +10,23 @@ Status: experimental. Test the link, outputs and failsafe without propellers aft
 
 Not an official ExpressLRS product. ExpressLRS is a trademark of ExpressLRS LLC.
 
+## Install
+
+Requires Android 10 or later.
+
+1. On the phone, download the APK from the [latest release](https://github.com/endymuhardin/elrs-fleet-updater/releases/latest).
+2. Open it. When Android asks, allow installs from unknown sources for the browser or file manager you used.
+3. Play Protect may scan the app before it is installed.
+
+Installed this way on a Redmi Note 9 Pro with Android 12.
+
 ## Tested on
 
 In every update listed, the app read the new version back and found the binding and settings unchanged. The last column is what was tested beyond that.
 
 | Device | Type | Chip | ELRS versions | Also tested |
 |---|---|---|---|---|
-| RadioMaster Pocket internal (2 units) | TX | ESP32 | 4.0.0 ↔ 4.1.0 | Setting a binding phrase, link |
+| RadioMaster Pocket internal (2 units) | TX | ESP32 | 4.0.0 ↔ 4.1.0, 4.0.1 → 4.1.0 | Setting a binding phrase, link |
 | HappyModel ES24 Slim Pro | TX | ESP32 | 4.0.0 ↔ 4.1.0 | |
 | RadioMaster Nomad | TX | ESP32, LR1121 | 4.0.0 ↔ 4.1.0 | |
 | MATEK R24-D | RX | ESP8285 | 4.0.0 → 4.1.0 | Link, telemetry |
