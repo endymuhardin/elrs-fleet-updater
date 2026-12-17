@@ -8,3 +8,6 @@ local.properties
 reports/
 *.jks
 *.keystore
+# Release signing key, present only while release.sh or signing-key.sh runs
+.signing/
+*.p12
