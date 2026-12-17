@@ -16,10 +16,10 @@ apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
 [ -z "$(git status --porcelain)" ] || die "uncommitted changes"
 git fetch -q origin
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || die "main differs from origin/main"
-version=$(sed -nE 's/^ *versionName = "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' app/build.gradle.kts)
-[ -n "$version" ] || die "no versionName in app/build.gradle.kts"
+version=$(sed -nE 's/^val appVersion = "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' app/build.gradle.kts)
+[ -n "$version" ] || die "no appVersion in app/build.gradle.kts"
 tag="v$version"
-[ -z "$(git ls-remote --tags origin "refs/tags/$tag")" ] || die "$tag already exists, raise versionCode and versionName"
+[ -z "$(git ls-remote --tags origin "refs/tags/$tag")" ] || die "$tag already exists, raise appVersion"
 
 ./gradlew clean testDebugUnitTest assembleRelease --console=plain -q
 

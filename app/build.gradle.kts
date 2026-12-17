@@ -2,6 +2,18 @@ plugins {
     id("com.android.application")
 }
 
+// Calendar version: year.month.release, where release starts at 1 each month.
+val appVersion = "2026.12.1"
+
+/** 2026.12.1 becomes 20261201. Android only installs an update with a higher code. */
+fun versionCodeOf(version: String): Int {
+    val match = requireNotNull(Regex("""(20\d\d)\.([1-9]|1[0-2])\.([1-9]\d?)""").matchEntire(version)) {
+        "appVersion must be year.month.release, for example 2026.12.1, not $version"
+    }
+    val (year, month, release) = match.destructured.toList().map { it.toInt() }
+    return year * 10_000 + month * 100 + release
+}
+
 android {
     namespace = "io.github.endymuhardin.elrsfleet"
     compileSdk = 35
@@ -10,8 +22,8 @@ android {
         applicationId = "io.github.endymuhardin.elrsfleet"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = versionCodeOf(appVersion)
+        versionName = appVersion
     }
 
     compileOptions {

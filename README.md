@@ -42,7 +42,7 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 Releases are signed on the maintainer's computer. The key is kept in Bitwarden, not in this repository or in GitHub, and `release.sh` deletes its local copy when it ends.
 
 1. Once only: `./signing-key.sh`, then commit `signing-cert.sha256`.
-2. Raise `versionCode` and `versionName` in `app/build.gradle.kts`, commit and push.
+2. Set `appVersion` in `app/build.gradle.kts`, commit and push. Versions are `year.month.release`, for example `2026.12.1`; release starts at 1 each month.
 3. `export BW_SESSION=$(bw unlock --raw)`, then `./release.sh`.
 
 ## Licence
